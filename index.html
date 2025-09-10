@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Nosso Casamento</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f8f5f2;
+      font-family: 'Georgia', serif;
+    }
+
+    /* Selo vermelho */
+    #seal {
+      width: 120px;
+      height: 120px;
+      background: crimson;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    #seal:hover {
+      transform: scale(1.05);
+    }
+
+    /* Envelope */
+    #envelope {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      background: #fff;
+      border: 2px solid #ccc;
+      display: none;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: openEnvelope 1.2s forwards;
+    }
+    #envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-bottom: 100px solid #e6e6e6;
+      transform-origin: top;
+      animation: flap 1.2s forwards;
+    }
+
+    @keyframes flap {
+      0% { transform: rotateX(0deg); }
+      100% { transform: rotateX(180deg); }
+    }
+    @keyframes openEnvelope {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Convite dentro */
+    #invite {
+      opacity: 0;
+      padding: 20px;
+      text-align: center;
+      animation: showInvite 1s forwards;
+      animation-delay: 1s;
+    }
+    @keyframes showInvite {
+      to { opacity: 1; }
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 16px;
+      margin: 5px 0;
+    }
+    a {
+      display: inline-block;
+      margin-top: 12px;
+      text-decoration: none;
+      background: crimson;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Selo -->
+  <div id="seal">💍</div>
+
+  <!-- Envelope -->
+  <div id="envelope">
+    <div id="invite">
+      <h1>Nathália & [Nome]</h1>
+      <p>Convidam você para o grande dia ✨</p>
+      <p>📍 Local: Churrascaria Rei do Cupim</p>
+      <p>📅 Data: 20 de Dezembro de 2025</p>
+      <a href="https://seudominio.com/site-do-casamento" target="_blank">Nosso Site</a>
+    </div>
+  </div>
+
+  <script>
+    const seal = document.getElementById("seal");
+    const envelope = document.getElementById("envelope");
+
+    seal.addEventListener("click", () => {
+      seal.style.display = "none";
+      envelope.style.display = "block";
+    });
+  </script>
+</body>
+</html>
